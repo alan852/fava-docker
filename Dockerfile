@@ -54,7 +54,7 @@ EXPOSE 5000
 WORKDIR /workspace
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
-    CMD python3 -c 'import urllib.request; urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:5000/favicon.ico", method="HEAD"))' || exit 1
+    CMD python3 -c 'import http.client, sys; c = http.client.HTTPConnection("127.0.0.1", 5000, timeout=5); c.request("GET", "/"); r = c.getresponse(); sys.exit(0 if r.status < 400 else 1)'
 
 USER beancount-user
 
